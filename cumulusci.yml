@@ -1,0 +1,36 @@
+minimum_cumulusci_version: '4.6.0'
+project:
+    name: KOP-CCI-Demo
+    package:
+        name: KOP-CCI-Demo
+        api_version: '63.0'
+    git:
+        default_branch: 'main'
+    source_format: sfdx
+
+tasks:
+    robot:
+        options:
+            suites: robot/KOP-CCI-Demo/tests
+            options:
+                outputdir: robot/KOP-CCI-Demo/results
+
+    robot_testdoc:
+        options:
+            path: robot/KOP-CCI-Demo/tests
+            output: robot/KOP-CCI-Demo/doc/KOP-CCI-Demo_tests.html
+
+    run_tests:
+        options:
+            required_org_code_coverage_percent: 75
+
+flows:
+    kop_cleandataset:
+        description: Loads the sample dataset with additional options. WARNING--deletes all data in most objects first!
+        steps:
+            1:
+                task: delete_data 
+                options: 
+                    objects: Buzz_Domain_Id__c,Opportunity,Contact,Case,Account,Lead,BuzzDataUpload__c,Campaign,Test_Result__c,Program__c,Classroom_Group__c,Observation__c,Program_Enrollments__c,Student_Test__c
+            3:
+                task: load_dataset
